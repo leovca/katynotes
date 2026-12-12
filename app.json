@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "notas-voz",
+    "name": "Notas de Voz",
     "slug": "notas-voz",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.notasvoz.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "O microfone é usado para gravar suas notas de voz, que são transcritas no próprio aparelho."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +20,20 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.notasvoz.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store"
+    ],
+    "scheme": "notasvoz"
   }
 }
