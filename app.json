@@ -32,7 +32,14 @@
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-secure-store"
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": false
+        }
+      ],
+      "expo-sharing",
+      "./plugins/withBackupRules"
     ],
     "scheme": "katynotes"
   }

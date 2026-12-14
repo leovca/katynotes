@@ -3,7 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 import type { LlmConfig } from './agents.ts';
 import type { WhisperModelId } from './whisper.ts';
 
-export type Settings = LlmConfig & { whisperModel: WhisperModelId };
+export type Settings = LlmConfig & { whisperModel: WhisperModelId; lastBackupAt?: string };
 
 export const PROVIDER_PRESETS: { label: string; baseUrl: string; model: string }[] = [
   { label: 'Alibaba Qwen (intl)', baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' },

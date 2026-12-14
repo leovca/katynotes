@@ -17,6 +17,23 @@ antes de salvar.
 
 Pastas podem ter subpastas sem limite. Tudo fica em SQLite no aparelho (`src/lib/db.ts`).
 
+## Backup
+
+Duas camadas, sem servidor:
+
+1. **Exportar / Restaurar** (Configurações > Backup). Gera `katynotes-backup-AAAA-MM-DD-HHMM.zip` e abre o menu de
+   compartilhar (Drive, e-mail, arquivos). O zip tem:
+   - `backup.json`: cópia completa (pastas, notas, transcrições originais, datas). É o que o app restaura.
+   - `markdown/`: cópia legível, uma pasta por pasta e um `.md` por nota (abre no Obsidian, VS Code...).
+
+   Ao restaurar você escolhe **Mesclar** (mantém o que existe, reaproveita pastas com o mesmo caminho e só adiciona
+   notas que faltam; pode rodar várias vezes sem duplicar) ou **Substituir tudo**. A restauração roda numa transação:
+   se falhar, nada muda. Código: `src/lib/backup.ts`, `backup-db.ts`, `backup-service.ts`.
+2. **Backup automático do Android** (Google). `plugins/withBackupRules.js` configura `allowBackup` e as regras de
+   extração: só `SQLite/` (o banco) entra. Os modelos do Whisper (centenas de MB) e a chave da API (SecureStore)
+   ficam de fora. Quando o app vai para segundo plano ele faz `PRAGMA wal_checkpoint(TRUNCATE)` para o arquivo
+   copiado estar consistente. O Android restaura sozinho ao reinstalar o app ou trocar de celular.
+
 ## Agente: qualquer API compatível com OpenAI
 
 Em *Configurações* informe **URL base**, **modelo** e **chave**. Há atalhos para:
@@ -55,7 +72,7 @@ No iOS: `npx expo run:ios` (Mac com Xcode) ou `eas build --platform ios`.
 
 ```bash
 npm run typecheck   # TypeScript
-npm test            # testes da árvore de pastas e dos agentes (node:test, API simulada)
+npm test            # árvore de pastas, agentes (API simulada), backup e restauração (SQLite real em memória)
 ```
 
 ## Estrutura
