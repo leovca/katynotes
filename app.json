@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.katynotes.app",
+      "bundleIdentifier": "br.com.katys.apps.katynotes",
       "infoPlist": {
         "NSMicrophoneUsageDescription": "O microfone é usado para gravar suas notas de voz, que são transcritas no próprio aparelho."
       }
@@ -21,7 +21,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.katynotes.app",
+      "package": "br.com.katys.apps.katynotes",
       "permissions": [
         "android.permission.RECORD_AUDIO"
       ]
