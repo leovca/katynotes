@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Notas de Voz",
-    "slug": "notas-voz",
+    "name": "KatyNotes",
+    "slug": "katynotes",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.notasvoz.app",
+      "bundleIdentifier": "com.katynotes.app",
       "infoPlist": {
         "NSMicrophoneUsageDescription": "O microfone é usado para gravar suas notas de voz, que são transcritas no próprio aparelho."
       }
@@ -21,7 +21,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.notasvoz.app",
+      "package": "com.katynotes.app",
       "permissions": [
         "android.permission.RECORD_AUDIO"
       ]
@@ -34,6 +34,6 @@
       "expo-sqlite",
       "expo-secure-store"
     ],
-    "scheme": "notasvoz"
+    "scheme": "katynotes"
   }
 }

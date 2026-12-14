@@ -21,7 +21,7 @@ export const DEFAULT_SETTINGS: Settings = {
   whisperModel: 'small-q5_1',
 };
 
-const KEY = 'notasvoz.settings.v1';
+const KEY = 'katynotes.settings.v1';
 
 export async function loadSettings(): Promise<Settings> {
   const raw = await SecureStore.getItemAsync(KEY);

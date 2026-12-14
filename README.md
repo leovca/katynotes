@@ -1,4 +1,4 @@
-# Notas de Voz
+# KatyNotes
 
 App de notas por voz (Expo / React Native). Você fala, o **Whisper roda no próprio celular** e transcreve,
 e dois agentes de IA organizam a nota e sugerem em qual pasta guardar. O app sempre pede sua confirmação
